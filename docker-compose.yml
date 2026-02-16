@@ -1,6 +1,6 @@
 services:
   web:
-    image: napadon/laravel-stack:12-php8.4-alpine
+    image: napadon/laravel-stack:12-php8.4-alpine-v1
     build:
       context: .
       dockerfile: .docker/web/Dockerfile

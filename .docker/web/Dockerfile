@@ -5,28 +5,37 @@ RUN apk add --no-cache \
     nginx \
     supervisor \
     curl \
-    git \
     zip \
     unzip \
-    libzip-dev \
-    libpng-dev \
-    libjpeg-turbo-dev \
-    freetype-dev \
-    oniguruma-dev \
-    icu-dev \
-    linux-headers
+    git \
+    curl \
+    linux-headers \
+    # Utilities
+    bash \
+    nano \
+    # Frontend Tools
+    nodejs \
+    npm \
+    # Database Clients
+    mariadb-client \
+    postgresql-client
 
-# Install PHP extensions
-RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j$(nproc) \
+# Install PHP extensions using mlocati/docker-php-extension-installer
+# This utility handles all dependencies including MS SQL drivers (msodbcsql18) automatically
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+RUN install-php-extensions \
     gd \
     intl \
     pdo_mysql \
+    pdo_pgsql \
     zip \
     bcmath \
     opcache \
     pcntl \
-    exif
+    exif \
+    imagick \
+    sqlsrv \
+    pdo_sqlsrv
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
