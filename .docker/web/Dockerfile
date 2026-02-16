@@ -43,7 +43,7 @@ COPY .docker/web/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 # Setup working directory
 WORKDIR /var/www/html
 
-COPY laravel-source/draft .
+COPY laravel-source/12.x .
 
 # Create a non-root user if needed, but for simplicity we'll stick to root/www-data handling
 # Adjust permissions

@@ -1,13 +1,13 @@
 services:
   web:
-    image: napadon/laravel-stack:draft
+    image: napadon/laravel-stack:12-php8.4-alpine
     build:
       context: .
       dockerfile: .docker/web/Dockerfile
     ports:
       - "8080:80"
     volumes:
-      - ./laravel-source/draft:/var/www/html
+      - ./laravel-source/12.x:/var/www/html
     networks:
       - laravel
 
