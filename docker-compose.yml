@@ -7,7 +7,7 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - ./laravel-source/12.x:/var/www/html
+      - ./src/12.x:/var/www/html
     networks:
       - laravel
 
